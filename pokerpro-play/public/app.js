@@ -1,3 +1,8 @@
+
+// PokerPro permanent player identity
+const pokerProPlayerId = localStorage.getItem("pokerpro_player_id") || crypto.randomUUID();
+localStorage.setItem("pokerpro_player_id", pokerProPlayerId);
+
 const socket=io();let mySeat=-1,myDealer=false,myHole=[];const $=id=>document.getElementById(id);const lobby=$('lobby'),tableView=$('tableView');
 function error(id,msg){$(id).textContent=msg||''}
 function enter(result){if(!result||result.error){error('lobbyError',result?.error||'Could not join club.');return;}mySeat=result.seat;myDealer=result.dealer;lobby.classList.add('hidden');tableView.classList.remove('hidden');$('roomCode').textContent=result.code;error('lobbyError','');}
